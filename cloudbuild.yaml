@@ -1,0 +1,34 @@
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+serviceAccount: projects/asana-integration-496118/serviceAccounts/ci-build-asana-integration@asana-integration-496118.iam.gserviceaccount.com
+
+substitutions:
+  _IMAGE_TAG: "manual"
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - us-central1-docker.pkg.dev/asana-integration-496118/asana-integration/asana-integration-svc:${_IMAGE_TAG}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - us-central1-docker.pkg.dev/asana-integration-496118/asana-integration/asana-integration-svc:${_IMAGE_TAG}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - asana-integration-svc
+      - --image=us-central1-docker.pkg.dev/asana-integration-496118/asana-integration/asana-integration-svc:${_IMAGE_TAG}
+      - --region=us-central1
+      - --platform=managed
+      - --service-account=cr-runtime-asana-integration@asana-integration-496118.iam.gserviceaccount.com
+
+images:
+  - us-central1-docker.pkg.dev/asana-integration-496118/asana-integration/asana-integration-svc:${_IMAGE_TAG}

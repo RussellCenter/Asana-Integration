@@ -1,0 +1,24 @@
+{
+  "name": "neon-asana-dynamic-task-app",
+  "version": "1.0.0",
+  "description": "Cloud Run Node.js app that receives NeonCRM webhook events and creates Asana tasks from Firestore-backed rules.",
+  "main": "src/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "NODE_ENV=development nodemon src/index.js",
+    "lint": "node --check src/index.js && find src scripts -name '*.js' -maxdepth 5 -print0 | xargs -0 -n1 node --check",
+    "seed:example-rule": "node scripts/seedExampleRule.js"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^8.6.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "license": "UNLICENSED"
+}
